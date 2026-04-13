@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Pressure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <div class="app">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="6" fill="#FF6B2B" fill-opacity="0.15"/>
+            <rect x="0.5" y="0.5" width="27" height="27" rx="5.5" stroke="#FF6B2B" stroke-opacity="0.4"/>
+            <!-- Pressure gauge needle + arc -->
+            <path d="M14 20 L14 8" stroke="#FF6B2B" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+            <path d="M7 20 A8 8 0 0 1 21 20" stroke="#FF6B2B" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+            <path d="M14 20 L9.5 13.5" stroke="#FF6B2B" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="20" r="1.5" fill="#FF6B2B"/>
+            <!-- Tick marks -->
+            <line x1="7" y1="20" x2="8.2" y2="20" stroke="#FF6B2B" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+            <line x1="21" y1="20" x2="19.8" y2="20" stroke="#FF6B2B" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+            <line x1="14" y1="12" x2="14" y2="13.2" stroke="#FF6B2B" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1 class="header-title">Layout Pressure</h1>
+          <p class="header-sub">UI stress tester</p>
+        </div>
+        <div class="header-badge" id="headerBadge">IDLE</div>
+      </header>
+
+      <!-- Pressure meter bar -->
+      <div class="meter-row">
+        <span class="meter-label">PRESSURE</span>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <span class="meter-count" id="meterCount">—</span>
+      </div>
+
+      <!-- Profile list -->
+      <section class="profiles-section">
+        <div class="section-header">
+          <span class="section-label">STRESS PROFILES</span>
+          <span class="section-hint">click to apply</span>
+        </div>
+        <div class="profiles-list" id="profilesGrid">
+          <!-- Injected by panel.ts -->
+        </div>
+      </section>
+
+      <!-- Reset -->
+      <div class="reset-row">
+        <button class="reset-btn" id="resetBtn" disabled>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M10 6A4 4 0 1 1 6 2V1L8.5 3.5 6 6V5A3 3 0 1 0 9 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reset to original
+        </button>
+        <span class="kbd-hint"><kbd>⌥⇧R</kbd></span>
+      </div>
+
+      <!-- Footer -->
+      <footer class="panel-footer">
+        <span>Visible text only</span>
+        <span class="dot-sep">·</span>
+        <span>No data sent</span>
+        <span class="dot-sep">·</span>
+        <span id="footerStatus">Ready</span>
+      </footer>
+
+    </div>
+    <script type="module" src="panel.ts"></script>
+  </body>
+</html>

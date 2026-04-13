@@ -1,0 +1,17 @@
+{
+  "name": "layout-pressure",
+  "version": "0.1.0",
+  "description": "Stress-test your UI with worst-case copy. Break layouts before users do.",
+  "private": true,
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.260",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11",
+    "vite-plugin-web-extension": "^4.1.1"
+  }
+}

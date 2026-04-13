@@ -1,0 +1,425 @@
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+:root {
+  /* Base palette */
+  --bg:           #0c0d0f;
+  --bg2:          #111316;
+  --bg3:          #16181c;
+  --border:       #1f2228;
+  --border2:      #2a2e38;
+
+  /* Accent: hot orange */
+  --accent:       #ff6b2b;
+  --accent-dim:   rgba(255,107,43,.12);
+  --accent-glow:  rgba(255,107,43,.35);
+  --accent-light: #ff8c58;
+
+  /* Text */
+  --text:         #e2e4ea;
+  --text-2:       #868c9e;
+  --text-3:       #464c5c;
+
+  /* Status */
+  --green:        #3ddc84;
+  --green-dim:    rgba(61,220,132,.12);
+  --red:          #ff4d4d;
+
+  /* Type */
+  --font-ui:   'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --r:    8px;
+  --r-sm: 5px;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App shell ───────────────────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+/* subtle grid texture behind header */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: .3;
+  pointer-events: none;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.header-text {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.header-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.header-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 1px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.header-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  padding: 3px 7px;
+  border-radius: var(--r-sm);
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text-3);
+  transition: all .2s ease;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.header-badge.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent-light);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.header-badge.loading {
+  border-color: var(--accent);
+  color: var(--accent-light);
+  animation: badge-blink .7s steps(1) infinite;
+}
+
+@keyframes badge-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+
+/* ── Pressure meter ──────────────────────────────────────────────────────── */
+.meter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.meter-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--text-3);
+  flex-shrink: 0;
+  width: 62px;
+}
+
+.meter-track {
+  flex: 1;
+  height: 4px;
+  background: var(--border2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ff6b2b, #ff4040);
+  box-shadow: 0 0 6px var(--accent-glow);
+  transition: width .5s cubic-bezier(.4,0,.2,1);
+}
+
+.meter-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  min-width: 52px;
+  text-align: right;
+  transition: color .2s;
+}
+
+.meter-count.active {
+  color: var(--accent-light);
+}
+
+/* ── Profiles ────────────────────────────────────────────────────────────── */
+.profiles-section {
+  flex: 1;
+  padding: 12px 14px 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--text-3);
+}
+
+.section-hint {
+  font-size: 10px;
+  color: var(--text-3);
+  opacity: .6;
+}
+
+.profiles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── Profile row ─────────────────────────────────────────────────────────── */
+.profile-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .15s, background .15s;
+  user-select: none;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+}
+
+.profile-row:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+}
+
+.profile-row:active {
+  transform: scale(0.995);
+}
+
+/* left colored stripe */
+.profile-stripe {
+  width: 3px;
+  align-self: stretch;
+  background: var(--stripe-color, var(--border2));
+  flex-shrink: 0;
+  transition: background .2s;
+  border-radius: var(--r) 0 0 var(--r);
+}
+
+.profile-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-glyph {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  background: var(--glyph-bg, var(--border));
+  transition: background .2s;
+}
+
+.profile-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  letter-spacing: -.01em;
+}
+
+.profile-desc {
+  font-size: 10px;
+  color: var(--text-2);
+  margin-top: 1px;
+  white-space: break-spaces;
+  word-wrap: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+}
+
+.profile-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border2);
+  flex-shrink: 0;
+  margin-right: 2px;
+  transition: background .15s, box-shadow .15s;
+}
+
+/* Selected state */
+.profile-row.selected {
+  border-color: var(--stripe-color, var(--accent));
+  background: color-mix(in srgb, var(--stripe-color, var(--accent)) 8%, var(--bg2));
+}
+
+.profile-row.selected .profile-stripe {
+  background: var(--stripe-color, var(--accent));
+}
+
+.profile-row.selected .profile-name {
+  color: color-mix(in srgb, var(--stripe-color, var(--accent)) 60%, var(--text));
+}
+
+.profile-row.selected .profile-glyph {
+  background: color-mix(in srgb, var(--stripe-color, var(--accent)) 20%, var(--border));
+}
+
+.profile-row.selected .profile-indicator {
+  background: var(--stripe-color, var(--accent));
+  box-shadow: 0 0 5px var(--stripe-color, var(--accent-glow));
+}
+
+/* ── Reset row ───────────────────────────────────────────────────────────── */
+.reset-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 0;
+}
+
+.reset-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text-2);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.reset-btn:hover:not(:disabled) {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(255,77,77,.08);
+}
+
+.reset-btn:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.kbd-hint {
+  flex-shrink: 0;
+}
+
+kbd {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 5px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  color: var(--text-3);
+  letter-spacing: .02em;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.panel-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px 12px;
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-3);
+  letter-spacing: .03em;
+}
+
+.dot-sep { opacity: .4; }
+
+#footerStatus { margin-left: auto; }
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.profile-row {
+  animation: row-in .25s ease both;
+}
