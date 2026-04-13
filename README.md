@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/Sammy970/layout-pressure/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Sammy970/layout-pressure?label=release&style=for-the-badge" alt="Latest release" />
+    <img src="https://img.shields.io/github/v/release/Sammy970/layout-pressure?style=for-the-badge&label=Download&color=6e40c9" alt="Latest release " />
   </a>
   <a href="https://github.com/Sammy970/layout-pressure/releases/latest">
     <img src="https://img.shields.io/badge/Download-Latest%20Release-2ea44f?style=for-the-badge" alt="Download latest release" />
