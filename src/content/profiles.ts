@@ -3,7 +3,7 @@ import type { StressProfile, MutationContext } from "../types";
 // ─── Sample Corpus ───────────────────────────────────────────────────────────
 
 const LONG_NAMES = [
-  "Bartholomew Christophersen-Wainwright",
+  "Samyak Chandraprakash Jain",
   "Alexandrina Konstantinopoulos",
   "Maximilian von Hohenstaufen-Württemberg",
   "Chrysanthemum Evangelopoulos",
@@ -18,9 +18,9 @@ const LONG_COMPANY_NAMES = [
 ];
 
 const LONG_EMAILS = [
-  "bartholomew.christophersen-wainwright@enterprise-solutions-international.co.uk",
-  "maximilian.von.hohenstaufen@transcontinental-logistics.enterprise.example.com",
-  "alexandrina.konstantinopoulos+billing+notifications@very-long-domain-name.co",
+  "samyak.jain+frontend-automation+playwright-debugging@enterprise-solutions-international.co.uk",
+  "just.some.big-example-email@transcontinental-logistics.enterprise.example.com",
+  "woah-this-is-a-very-long-email-address@very-long-domain-name.co",
 ];
 
 const LONG_ADDRESSES = [
